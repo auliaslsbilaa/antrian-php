@@ -1,0 +1,74 @@
+Pengujian validasi profil 17 Desember 2026
+PHP 8.4.27 / MySQL 8.4.3 / Apache 2.4.62
+
+php -d disable_functions=curl_init tests/profile-test.php
+PASS perorangan registrasi, login, simpan, field kosong/tidak valid, data terbaru, rollback
+PASS perorangan manual, antrean aktif, duplikat, semua layanan
+PASS pegawai registrasi, login, simpan, field kosong/tidak valid, data terbaru, rollback
+PASS pegawai manual, antrean aktif, duplikat, semua layanan
+PASS 36 layanan, 288 kombinasi dasar, 144 tambahan, total 432
+
+Edge headless, Apache QA, JS aktif dan nonaktif
+perorangan PASS registration, login, independent password and notification
+perorangan PASS services, modal online/offline, keyboard, refresh
+perorangan PASS direct invalid POST, server errors and retained input
+perorangan PASS inline, Emsifa, save, 100%, direct profile
+perorangan PASS stale session, login with missing field, percentages
+PASS deactivated service not resumed
+perorangan PASS return service, method, explicit issuance, detail, active, history
+pegawai PASS registration, login, independent password and notification
+pegawai PASS services, modal online/offline, keyboard, refresh
+pegawai PASS direct invalid POST, server errors and retained input
+pegawai PASS inline, Emsifa, save, 100%, direct profile
+pegawai PASS invalid readonly NPWP and correction message
+pegawai PASS stale session, login with missing field, percentages
+pegawai PASS return service, method, explicit issuance, detail, active, history
+PASS no JS backend warning and profile link
+console/network []
+
+HTTP paralel, dua sesi, satu akun QA
+PASS two concurrent incomplete requests, zero tickets, counters identical
+PASS manual and email trim, two concurrent complete requests, one ticket
+PASS completed QA ticket displayed in history
+
+php tests/wilayah-test.php --db
+PASS parser data + meta
+PASS format ID
+PASS JSON rusak
+PASS induk salah
+PASS level salah
+PASS versi campur
+PASS kosong
+PASS duplikat
+PASS kode V1
+PASS hilang + timeout
+PASS checksum salah + offline
+PASS respons rusak
+PASS pemulihan lewat API
+PASS fallback lokal
+PASS log internal
+PASS pegawai
+PASS perorangan
+PASS tolak lintas provinsi
+PASS ID lama dipertahankan
+PASS manual tanpa ID
+PASS simpan/baca pegawai
+PASS simpan/baca perorangan
+
+node tests/wilayah-api-test.js http://127.0.0.1:18129/
+PASS 7838 daftar + 6 kasus HTTP negatif {"provinces":38,"regencies":514,"districts":7285,"villages":83762}
+
+php tests/engine-test.php (database QA baru)
+Hasil: 89 lulus, 0 gagal
+
+node tests/notify-test.js
+Deduplikasi lintas tab, scope subfolder, prioritas SW, fallback, judul tab, dan toast lulus.
+Klik notifikasi memilih tab customer dan menjaga navigasi di scope aplikasi.
+
+node tests/live-test.js
+Hasil: 34 lulus, 0 gagal
+
+node tests/chat-client-test.js
+Hasil: 12 lulus, 0 gagal
+
+Main dump unchanged except timestamp: True

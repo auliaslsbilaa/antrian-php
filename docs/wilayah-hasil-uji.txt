@@ -1,0 +1,147 @@
+Uji wilayah 17 Desember 2026
+
+PHP + MySQL QA, cURL dinonaktifkan
+PASS parser data + meta
+PASS format ID
+PASS JSON rusak
+PASS induk salah
+PASS level salah
+PASS versi campur
+PASS kosong
+PASS duplikat
+PASS kode V1
+PASS hilang + timeout
+PASS checksum salah + offline
+PASS respons rusak
+PASS pemulihan lewat API
+PASS fallback lokal
+PASS log internal
+PASS pegawai
+PASS perorangan
+PASS tolak lintas provinsi
+PASS ID lama dipertahankan
+PASS manual tanpa ID
+PASS simpan/baca pegawai
+PASS simpan/baca perorangan
+
+Pencocokan endpoint online via PHP
+PASS stats/ HTTP 200 2 cocok
+PASS provinces/ HTTP 200 38 cocok
+PASS regencies/12 HTTP 200 33 cocok
+PASS districts/12.71 HTTP 200 21 cocok
+PASS villages/12.71.01 HTTP 200 12 cocok
+
+Apache QA tanpa cURL
+PASS 13 Sumatera Barat
+PASS 14 Riau
+PASS 15 Jambi
+PASS 17 Bengkulu
+PASS 16 Sumatera Selatan
+PASS 19 Kepulauan Bangka Belitung
+PASS 11 Aceh
+PASS 21 Kepulauan Riau
+PASS 31 Daerah Khusus Ibukota Jakarta
+PASS 18 Lampung
+PASS 34 Daerah Istimewa Yogyakarta
+PASS 12 Sumatera Utara
+PASS 36 Banten
+PASS 51 Bali
+PASS 52 Nusa Tenggara Barat
+PASS 53 Nusa Tenggara Timur
+PASS 32 Jawa Barat
+PASS 61 Kalimantan Barat
+PASS 62 Kalimantan Tengah
+PASS 63 Kalimantan Selatan
+PASS 64 Kalimantan Timur
+PASS 33 Jawa Tengah
+PASS 65 Kalimantan Utara
+PASS 71 Sulawesi Utara
+PASS 72 Sulawesi Tengah
+PASS 75 Gorontalo
+PASS 76 Sulawesi Barat
+PASS 35 Jawa Timur
+PASS 81 Maluku
+PASS 74 Sulawesi Tenggara
+PASS 73 Sulawesi Selatan
+PASS 93 Papua Selatan
+PASS 92 Papua Barat
+PASS 82 Maluku Utara
+PASS 91 Papua
+PASS 94 Papua Tengah
+PASS 96 Papua Barat Daya
+PASS 95 Papua Pegunungan
+PASS 7838 daftar + 6 kasus HTTP negatif {"provinces":38,"regencies":514,"districts":7285,"villages":83762}
+
+Apache localhost:8080
+PASS 7838 daftar + 6 kasus HTTP negatif {"provinces":38,"regencies":514,"districts":7285,"villages":83762}
+
+Resume dari salinan uji, berkas Aceh hilang dan Sumatera Utara rusak
+1/38 Aceh perbaiki OK
+2/38 Sumatera Utara perbaiki OK
+3/38 Sumatera Barat lanjut
+4/38 Riau lanjut
+5/38 Jambi lanjut
+6/38 Sumatera Selatan lanjut
+7/38 Bengkulu lanjut
+8/38 Lampung lanjut
+9/38 Kepulauan Bangka Belitung lanjut
+10/38 Kepulauan Riau lanjut
+11/38 Daerah Khusus Ibukota Jakarta lanjut
+12/38 Jawa Barat lanjut
+13/38 Jawa Tengah lanjut
+14/38 Daerah Istimewa Yogyakarta lanjut
+15/38 Jawa Timur lanjut
+16/38 Banten lanjut
+17/38 Bali lanjut
+18/38 Nusa Tenggara Barat lanjut
+19/38 Nusa Tenggara Timur lanjut
+20/38 Kalimantan Barat lanjut
+21/38 Kalimantan Tengah lanjut
+22/38 Kalimantan Selatan lanjut
+23/38 Kalimantan Timur lanjut
+24/38 Kalimantan Utara lanjut
+25/38 Sulawesi Utara lanjut
+26/38 Sulawesi Tengah lanjut
+27/38 Sulawesi Selatan lanjut
+28/38 Sulawesi Tenggara lanjut
+29/38 Gorontalo lanjut
+30/38 Sulawesi Barat lanjut
+31/38 Maluku lanjut
+32/38 Maluku Utara lanjut
+33/38 Papua lanjut
+34/38 Papua Barat lanjut
+35/38 Papua Selatan lanjut
+36/38 Papua Tengah lanjut
+37/38 Papua Pegunungan lanjut
+38/38 Papua Barat Daya lanjut
+Provinsi berhasil=38 gagal=0
+Versi 2026-12-13 | {"provinces":38,"regencies":514,"districts":7285,"villages":83762} | provinsi gagal=0
+PASS
+
+Edge headless, akun QA
+perorangan login / beranda / profil PASS
+perorangan Medan Kota / Pasar Baru / save / reload / relogin PASS
+race / reset / retry PASS
+perorangan district + regency reset PASS
+perorangan change Bali PASS [ '51', '51.02', '51.02.01', '51.02.01.2001' ]
+perorangan notification sound / manual PASS
+perorangan password / ticket / address / history PASS
+pegawai login / beranda / profil PASS
+pegawai Medan Kota / Pasar Baru / save / reload / relogin PASS
+pegawai district + regency reset PASS
+pegawai change Bali PASS [ '51', '51.02', '51.02.01', '51.02.01.2001' ]
+pegawai notification sound / manual PASS
+pegawai password / ticket / address / history PASS
+lama login / beranda / profil PASS
+legacy display / save / reselect PASS
+console/network []
+
+Mesin antrean QA
+Hasil: 89 lulus, 0 gagal
+
+php scripts/sync_wilayah.php --verify
+Versi 2026-12-13 | {"provinces":38,"regencies":514,"districts":7285,"villages":83762} | provinsi gagal=0
+PASS
+
+php -d extension=zip tests/wilayah-source-test.php emsifa.zip
+PASS 7838 daftar, 91599 pasangan ID/nama identik dengan Emsifa 2026-12-13
